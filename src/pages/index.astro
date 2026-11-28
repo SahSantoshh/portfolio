@@ -140,13 +140,18 @@ const formatDate = (date: Date) =>
       <Reveal>
         <div class="rows">
           {
-            focusAreas.map(({ title, description, icon }) => (
-              <div class="grid items-center gap-4 py-8 sm:grid-cols-[minmax(0,1.25fr)_1fr] sm:gap-12 sm:py-10">
-                <div class="flex items-center gap-4">
-                  <TechBadge name={icon} size="md" showLabel={false} />
-                  <h3 class="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">{title}</h3>
+            focusAreas.map(({ title, description, icon, tags }) => (
+              <div class="grid gap-4 py-7 sm:grid-cols-[minmax(0,1.25fr)_1fr] sm:gap-12 sm:py-8">
+                <div class="flex items-start gap-4">
+                  <span class="mt-0.5 sm:mt-1"><TechBadge name={icon} size="md" showLabel={false} /></span>
+                  <h3 class="font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-3xl">{title}</h3>
                 </div>
-                <p class="max-w-md text-base leading-relaxed text-muted">{description}</p>
+                <div>
+                  <p class="max-w-md text-base leading-relaxed text-muted">{description}</p>
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    {tags.map((tag) => <TechBadge name={tag} size="sm" />)}
+                  </div>
+                </div>
               </div>
             ))
           }

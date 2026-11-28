@@ -237,20 +237,24 @@ export const focusAreas = [
     title: "Rails backends",
     description: "Models, services, APIs, and background jobs — built for clarity, testability, and scale.",
     icon: "Ruby on Rails",
+    tags: ["REST APIs", "GraphQL", "RSpec", "Microservices"],
   },
   {
     title: "Hotwire & frontends",
     description: "Turbo and Stimulus for snappy Rails UIs, plus React and Flutter when the product calls for it.",
     icon: "Hotwire",
+    tags: ["Hotwire", "React", "TypeScript", "Flutter"],
   },
   {
     title: "PostgreSQL & performance",
     description: "Query tuning, caching, indexing, and profiling — turning slow apps into fast ones.",
     icon: "PostgreSQL",
+    tags: ["PostgreSQL", "MySQL", "Performance tuning"],
   },
   {
     title: "Deploy with Kamal",
     description: "Dockerized Rails apps, zero-downtime deploys, and multi-server production setups.",
     icon: "Kamal",
+    tags: ["Docker", "Docker Compose", "Kamal", "Multi-server deployments"],
   },
 ];

@@ -47,6 +47,7 @@ const aliases: Record<string, string> = {
   dart: "Dart",
   ios: "iOS",
   android: "Android",
+  "docker compose": "Docker",
 };
 
 export function getTechIcon(name: string): TechIconEntry | undefined {
