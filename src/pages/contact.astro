@@ -2,16 +2,9 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
 import ContactForm from "../components/ContactForm.astro";
-import Reveal from "../components/Reveal.astro";
 import { site } from "../data/site";
 
 const links = [
-  {
-    label: "Email",
-    value: site.email,
-    href: `mailto:${site.email}`,
-    description: "Best for project inquiries and collaborations.",
-  },
   {
     label: "Phone",
     value: site.phone,
@@ -44,17 +37,31 @@ const links = [
   description="Get in touch with Santosh Prasad Sah — Senior Ruby on Rails engineer based in Kathmandu, Nepal."
   pageType="ContactPage"
 >
-  <section class="page-container page-section">
-    <Reveal>
+  <section class="tint-band border-b border-border">
+    <div class="page-container py-12 sm:py-16">
       <SectionHeading
         as="h1"
         title="Contact"
         subtitle="Open to senior engineering roles, consulting, and interesting product work."
       />
-    </Reveal>
+      <div class="hero-item flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
+        <a
+          href={`mailto:${site.email}`}
+          class="break-all font-display text-[clamp(1.5rem,5vw,3.25rem)] font-semibold leading-tight tracking-[-0.03em] text-ink underline decoration-ruby decoration-2 underline-offset-8 transition hover:text-ruby"
+        >
+          {site.email}
+        </a>
+        <button type="button" class="btn btn-line-ink shrink-0 self-start sm:self-auto" data-copy-email={site.email}>
+          <span data-copy-label>Copy email</span>
+        </button>
+        <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+    </div>
+  </section>
 
+  <section class="page-container page-section">
     <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-      <Reveal>
+      <div class="h-fit rounded-[1.75rem] border border-border bg-surface-card p-6 sm:p-10">
         <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">Recruiters & hiring managers</h2>
         <p class="mt-2 max-w-md text-base leading-relaxed text-muted">
           Send a message below — no mail client required. I typically respond within one business day.
@@ -62,9 +69,9 @@ const links = [
         <div class="mt-8">
           <ContactForm />
         </div>
-      </Reveal>
+      </div>
 
-      <Reveal delay={80}>
+      <div>
         <ul class="rows">
           {
             links.map(({ label, value, href, description }) => (
@@ -95,7 +102,37 @@ const links = [
         </div>
 
         <p class="mt-6 text-sm text-muted">{site.location}</p>
-      </Reveal>
+      </div>
     </div>
   </section>
+
+  <script>
+    function initCopyEmail() {
+      document.querySelectorAll<HTMLButtonElement>("[data-copy-email]").forEach((btn) => {
+        if (btn.dataset.bound === "true") return;
+        btn.dataset.bound = "true";
+        const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+        const status = document.querySelector<HTMLElement>("[data-copy-status]");
+        let timer: number | undefined;
+
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copyEmail ?? "");
+            if (label) label.textContent = "Copied";
+            if (status) status.textContent = "Email address copied";
+          } catch {
+            if (label) label.textContent = "Press Ctrl+C to copy";
+            if (status) status.textContent = "Copy failed. Select the address and copy it.";
+          }
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            if (label) label.textContent = "Copy email";
+          }, 2000);
+        });
+      });
+    }
+
+    initCopyEmail();
+    document.addEventListener("astro:page-load", initCopyEmail);
+  </script>
 </BaseLayout>
