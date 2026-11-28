@@ -37,7 +37,7 @@ const sizeClasses = {
         class:list={[sizeClasses.icon, "shrink-0 object-contain"]}
         loading="lazy"
       />
-    ) : (
+    ) : entry ? (
       <span
         class:list={[
           sizeClasses.icon,
@@ -47,6 +47,18 @@ const sizeClasses = {
       >
         {name.slice(0, 2)}
       </span>
+    ) : (
+      <svg
+        class:list={[sizeClasses.icon, "shrink-0 text-ruby"]}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M9 4 7 20M17 4l-2 16M4 9h16M3 15h16" />
+      </svg>
     )
   }
   {showLabel && <span>{name}</span>}

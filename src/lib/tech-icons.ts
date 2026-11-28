@@ -35,12 +35,22 @@ export const techIcons: Record<string, TechIconEntry> = {
   Redis: { slug: "redis", color: "FF4438" },
   RSpec: { slug: "ruby", color: "CC342D" },
   Astro: { slug: "astro", color: "FF5D01" },
-  iOS: { slug: "apple", color: "FFFFFF" },
+  iOS: { slug: "apple", color: "000000" },
   Android: { slug: "android", color: "3DDC84" },
 };
 
+// Lowercase GitHub topics that map to a known technology.
+const aliases: Record<string, string> = {
+  ruby: "Ruby",
+  rails: "Ruby on Rails",
+  flutter: "Flutter",
+  dart: "Dart",
+  ios: "iOS",
+  android: "Android",
+};
+
 export function getTechIcon(name: string): TechIconEntry | undefined {
-  return techIcons[name];
+  return techIcons[name] ?? techIcons[aliases[name.toLowerCase()] ?? ""];
 }
 
 export function techIconUrl(name: string): string | undefined {

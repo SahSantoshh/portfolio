@@ -76,9 +76,10 @@ const label = kind === "contribution" ? "Contribution" : gemUrl ? "RubyGem" : "O
     <div class="mt-4 flex flex-wrap items-center gap-2">
       <TechBadge name={language} size="sm" />
       {
-        topics.slice(0, 3).map((topic) => (
-          <span class="rounded-full border border-ink/15 px-2.5 py-1 text-xs text-muted">{topic}</span>
-        ))
+        topics
+          .filter((topic) => topic.toLowerCase() !== language.toLowerCase())
+          .slice(0, 3)
+          .map((topic) => <TechBadge name={topic} size="sm" />)
       }
     </div>
 
