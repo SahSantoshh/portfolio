@@ -8,7 +8,7 @@ export const site = {
   email: "sahsantoshh@gmail.com",
   phone: "+977 9808468833",
   summary:
-    "Senior Software Engineer with a decade of Ruby and Rails experience designing, building, and scaling web applications. I specialize in Rails backends, PostgreSQL performance, system optimization, and shipping reliable software with RSpec, Docker, and Kamal — while leading teams and collaborating closely with stakeholders.",
+    "Senior Software Engineer and team lead with 10+ years of experience building, improving, and maintaining web and mobile applications. Leads a team of 10 and brings strong experience in Ruby on Rails, API development, relational databases, production troubleshooting, performance optimization, and containerized deployment. Experienced in delivering complex communication-platform features, modernizing legacy Ruby applications, collaborating with stakeholders, and supporting engineering quality through code reviews, documentation, and team coordination. Focused on maintainability, reliability, and delivery quality.",
   resumeUrl: "/Santosh-Prasad-Sah-CV.pdf",
   photos: {
     profile: "/images/santosh-profile.jpg",
