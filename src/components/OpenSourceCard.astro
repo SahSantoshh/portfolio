@@ -52,7 +52,7 @@ const label = kind === "contribution" ? "Contribution" : gemUrl ? "RubyGem" : "O
       <h3 class="[overflow-wrap:anywhere] font-mono text-base font-semibold text-ink">{name}</h3>
       <p class="mt-1 text-sm text-muted">
         {label}
-        {stars > 0 && <span class="tabular"> · ★ {stars}</span>}
+        {stars > 0 && <span class="tabular">, {stars} stars</span>}
       </p>
       {
         upstream && upstreamUrl && (
@@ -79,20 +79,20 @@ const label = kind === "contribution" ? "Contribution" : gemUrl ? "RubyGem" : "O
     </div>
 
     <div class="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm">
-      <a href={url} target="_blank" rel="noopener noreferrer" class="link-u link-arrow inline-flex min-h-9 items-center">
-        View on GitHub&nbsp;<span aria-hidden="true">↗</span>
+      <a href={url} target="_blank" rel="noopener noreferrer" class="link-u inline-flex min-h-9 items-center">
+        View on GitHub
       </a>
       {
         gemUrl && (
-          <a href={gemUrl} target="_blank" rel="noopener noreferrer" class="link-u link-arrow inline-flex min-h-9 items-center">
-            RubyGems&nbsp;<span aria-hidden="true">↗</span>
+          <a href={gemUrl} target="_blank" rel="noopener noreferrer" class="link-u inline-flex min-h-9 items-center">
+            RubyGems
           </a>
         )
       }
       {
         privacyUrl && (
-          <a href={privacyUrl} class="link-u link-arrow inline-flex min-h-9 items-center">
-            Privacy Policy&nbsp;<span aria-hidden="true">→</span>
+          <a href={privacyUrl} class="link-u inline-flex min-h-9 items-center">
+            Privacy Policy
           </a>
         )
       }

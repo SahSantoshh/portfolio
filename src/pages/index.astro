@@ -59,17 +59,17 @@ const formatDate = (date: Date) =>
           </div>
 
           <div class="hero-item mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ruby link-arrow">
-              Download CV <span aria-hidden="true">↓</span>
+            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ruby">
+              Download CV
             </a>
-            <a href="/projects" class="btn btn-line-ink link-arrow">View projects <span aria-hidden="true">→</span></a>
+            <a href="/projects" class="btn btn-line-ink">View projects</a>
             <a
               href={site.social.github}
               target="_blank"
               rel="noopener noreferrer"
-              class="link-arrow inline-flex min-h-11 items-center px-3 text-sm font-medium text-muted hover:text-ruby"
+              class="inline-flex min-h-11 items-center px-3 text-sm font-medium text-muted hover:text-ruby"
             >
-              GitHub&nbsp;<span aria-hidden="true">↗</span>
+              GitHub
             </a>
           </div>
         </div>
@@ -112,7 +112,7 @@ const formatDate = (date: Date) =>
 
       <figure class="sm:col-span-2 lg:col-span-1">
         <ProfilePhoto src={site.photos.travel} alt={`${site.name} — International Olympiad in Linguistics`} size="about" />
-        <figcaption class="mt-2 text-sm text-muted">IOL 2025 · Taiwan</figcaption>
+        <figcaption class="mt-2 text-sm text-muted">IOL 2025, Taiwan</figcaption>
       </figure>
     </div>
   </section>
@@ -216,7 +216,7 @@ const formatDate = (date: Date) =>
           <div class="rows">
             {blogPosts.map((post) => (
               <article class="grid gap-2 py-6 sm:grid-cols-[11rem_1fr] sm:gap-10">
-                <time datetime={post.data.pubDate.toISOString()} class="font-mono text-sm text-muted sm:pt-1.5">
+                <time datetime={post.data.pubDate.toISOString()} class="text-sm text-muted sm:pt-1.5">
                   {formatDate(post.data.pubDate)}
                 </time>
                 <div>
@@ -287,7 +287,7 @@ const formatDate = (date: Date) =>
           <SectionHeading title="Education" />
           <h3 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink">{education.degree}</h3>
           <p class="mt-2 text-base text-muted">{education.school}</p>
-          <p class="mt-1 font-mono text-sm text-ruby">{education.period}</p>
+          <p class="mt-1 text-sm text-ruby">{education.period}</p>
         </Reveal>
         <Reveal delay={100}>
           <SectionHeading title="Achievements" />

@@ -39,7 +39,7 @@ const formatDate = (date: Date) =>
         <a href="/blog/" class="link-u text-sm">
           ← Back to blog
         </a>
-        <time datetime={post.data.pubDate.toISOString()} class="mt-8 block font-mono text-sm text-muted">
+        <time datetime={post.data.pubDate.toISOString()} class="mt-8 block text-sm text-muted">
           {formatDate(post.data.pubDate)}
         </time>
         <h1 class="mt-3 text-balance font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl">

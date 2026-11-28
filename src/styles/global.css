@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --color-surface: #fafafa;
@@ -78,6 +78,13 @@ time,
   .page-section {
     padding-block: 4.5rem;
   }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
 }
 
 .font-display {
@@ -162,16 +169,6 @@ time,
 .link-u:hover {
   color: var(--color-ruby-deep);
   text-decoration-thickness: 2.5px;
-}
-
-.link-arrow span {
-  display: inline-block;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.link-arrow:hover span,
-.link-arrow:focus-visible span,
-.link-arrow:active span {
-  transform: translateX(3px);
 }
 
 .nav-link {
