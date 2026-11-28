@@ -290,7 +290,8 @@ h3 {
 
 /* ── Hero play ── */
 
-.hero-stage {
+.hero-stage,
+.tint-band {
   background: color-mix(in srgb, var(--color-ruby) 6%, var(--color-surface));
 }
 

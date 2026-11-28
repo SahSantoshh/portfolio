@@ -141,12 +141,12 @@ const formatDate = (date: Date) =>
         <div class="rows">
           {
             focusAreas.map(({ title, description, icon }) => (
-              <div class="grid gap-3 py-6 sm:grid-cols-[minmax(0,20rem)_1fr] sm:gap-10">
-                <div class="flex items-start gap-3">
-                  <TechBadge name={icon} size="sm" showLabel={false} />
-                  <h3 class="font-display text-2xl font-semibold leading-tight tracking-[-0.01em] text-ink">{title}</h3>
+              <div class="grid items-center gap-4 py-8 sm:grid-cols-[minmax(0,1.25fr)_1fr] sm:gap-12 sm:py-10">
+                <div class="flex items-center gap-4">
+                  <TechBadge name={icon} size="md" showLabel={false} />
+                  <h3 class="font-display text-3xl font-semibold leading-[1.05] tracking-[-0.03em] text-ink sm:text-4xl lg:text-5xl">{title}</h3>
                 </div>
-                <p class="max-w-2xl text-base leading-relaxed text-muted">{description}</p>
+                <p class="max-w-md text-base leading-relaxed text-muted">{description}</p>
               </div>
             ))
           }
@@ -250,25 +250,21 @@ const formatDate = (date: Date) =>
   }
 
   <!-- Skills -->
-  <section class="bg-surface-raised">
+  <section class="tint-band">
     <div class="page-container page-section">
-      <Reveal>
-        <SectionHeading title="Toolbox" subtitle="Technologies I reach for regularly." />
-      </Reveal>
-      <Reveal>
-        <div class="rows">
-          {
-            skillGroups.map(({ title, items }) => (
-              <div class="grid gap-4 py-6 sm:grid-cols-[minmax(0,20rem)_1fr] sm:gap-10">
-                <h3 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink">{title}</h3>
-                <div class="flex flex-wrap gap-2">
-                  {items.map((skill) => <TechBadge name={skill} size="sm" />)}
-                </div>
+      <SectionHeading title="Toolbox" subtitle="Technologies I reach for regularly." />
+      <div class="grid gap-12 sm:grid-cols-2 sm:gap-x-16">
+        {
+          skillGroups.map(({ title, items }) => (
+            <div>
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink">{title}</h3>
+              <div class="mt-4 flex flex-wrap gap-2.5">
+                {items.map((skill) => <TechBadge name={skill} size="md" />)}
               </div>
-            ))
-          }
-        </div>
-      </Reveal>
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
@@ -282,7 +278,7 @@ const formatDate = (date: Date) =>
         linkLabel="Full timeline"
       />
     </Reveal>
-    <div class="rows">
+    <div>
       {
         recentExperience.map((job) => (
           <Reveal>

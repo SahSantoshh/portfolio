@@ -9,9 +9,10 @@ interface Props {
 const { role, company, period, highlights } = Astro.props;
 ---
 
-<article class="grid gap-3 py-7 sm:grid-cols-[11rem_1fr] sm:gap-10 sm:py-8">
-  <time class="text-sm text-muted sm:pt-1.5">{period}</time>
-  <div>
+<article class="grid gap-x-10 sm:grid-cols-[11rem_1fr]">
+  <time class="pt-7 text-sm text-muted sm:sticky sm:top-24 sm:self-start sm:pt-8">{period}</time>
+  <div class="relative pb-8 pt-2 sm:border-l sm:border-border sm:pb-12 sm:pl-10 sm:pt-6">
+    <span class="absolute -left-[5px] top-[2.15rem] hidden h-2.5 w-2.5 rounded-full bg-ruby sm:block" aria-hidden="true"></span>
     <h3 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">{role}</h3>
     <p class="mt-1 font-medium text-ruby">{company}</p>
     <ul class="mt-5 space-y-2.5">
