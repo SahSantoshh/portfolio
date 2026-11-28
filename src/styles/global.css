@@ -315,6 +315,9 @@ h3 {
 
 .nf-word {
   display: inline-block;
+  height: 1.12em;
+  line-height: 1.12;
+  vertical-align: top;
   transform-origin: 50% 55%;
   backface-visibility: hidden;
 }
