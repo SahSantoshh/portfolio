@@ -1,6 +1,6 @@
 ---
 import { nav, site } from "../data/site";
-import RubyGem from "./RubyGem.astro";
+import Logo from "./Logo.astro";
 
 const currentPath = Astro.url.pathname;
 const isActive = (href: string) => currentPath.startsWith(href);
@@ -9,7 +9,7 @@ const isActive = (href: string) => currentPath.startsWith(href);
 <header class="sticky top-0 z-50 site-header border-b border-transparent bg-surface/90 backdrop-blur-md">
   <div class="page-container flex items-center justify-between py-3">
     <a href="/" class="flex min-w-0 items-center gap-3" aria-label={`${site.name} — home`}>
-      <RubyGem size={26} class="shrink-0" />
+      <Logo size={32} class="shrink-0" />
       <span class="hidden min-w-0 flex-col leading-tight sm:flex">
         <span class="truncate text-sm font-semibold text-ink">{site.name}</span>
         <span class="text-xs text-muted">{site.title}</span>
