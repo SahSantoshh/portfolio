@@ -43,7 +43,7 @@ const label = kind === "contribution" ? "Contribution" : gemUrl ? "RubyGem" : "O
           alt={`${name} icon`}
           width={48}
           height={48}
-          class="h-12 w-12 shrink-0 rounded-sm bg-surface-raised object-contain ring-1 ring-ink/15"
+          class="h-12 w-12 shrink-0 rounded-xl bg-surface-raised object-contain ring-1 ring-ink/15"
           loading="lazy"
         />
       )
@@ -73,7 +73,7 @@ const label = kind === "contribution" ? "Contribution" : gemUrl ? "RubyGem" : "O
       <TechBadge name={language} size="sm" />
       {
         topics.slice(0, 3).map((topic) => (
-          <span class="rounded-sm border border-ink/15 px-2 py-1 text-xs text-muted">{topic}</span>
+          <span class="rounded-full border border-ink/15 px-2.5 py-1 text-xs text-muted">{topic}</span>
         ))
       }
     </div>
