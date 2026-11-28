@@ -1,5 +1,6 @@
 export const site = {
   name: "Santosh Prasad Sah",
+  handle: "SahSantoshh",
   title: "Senior Ruby on Rails Engineer",
   tagline:
     "A decade crafting production Rails applications — from APIs and background jobs to Hotwire frontends and Kamal deployments.",
