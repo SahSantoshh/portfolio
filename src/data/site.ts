@@ -79,6 +79,8 @@ export const openSource = [
     url: "https://github.com/SahSantoshh/yaniv",
     icon: "/projects/yaniv/app_icon.png",
     privacyUrl: "/legal/yaniv/privacy/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.sahsantoshh.yaniv",
+    iosNote: "iOS: coming soon",
     language: "Dart",
     stars: 0,
     topics: ["flutter", "dart", "game"],
