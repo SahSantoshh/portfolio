@@ -287,3 +287,92 @@ h3 {
 /* ── Touch ── */
 
 
+
+/* ── Hero play ── */
+
+.hero-stage {
+  background: color-mix(in srgb, var(--color-ruby) 6%, var(--color-surface));
+}
+
+.name-flip {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+  perspective: 800px;
+}
+
+.name-flip:focus-visible {
+  outline-offset: 8px;
+  border-radius: 0.5rem;
+}
+
+.nf-word {
+  display: inline-block;
+  transform-origin: 50% 55%;
+  backface-visibility: hidden;
+}
+
+.nf-word.is-deva {
+  font-family: "Noto Sans Devanagari", var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--color-ruby);
+}
+
+.gem-toy {
+  position: absolute;
+  left: 62%;
+  top: 9%;
+  z-index: 20;
+  width: 5.5rem;
+  height: 5.5rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  will-change: transform;
+  filter: drop-shadow(0 14px 14px rgb(122 23 18 / 0.3));
+  transform: rotate(-10deg);
+  transition: filter 0.2s ease;
+}
+
+.gem-toy.is-held {
+  cursor: grabbing;
+  filter: drop-shadow(0 24px 22px rgb(122 23 18 / 0.35));
+}
+
+.gem-hint {
+  position: absolute;
+  right: calc(100% - 62% + 0.75rem);
+  top: calc(9% + 2.25rem);
+  text-align: right;
+  z-index: 10;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.gem-hint.is-gone {
+  opacity: 0;
+}
+
+@media (max-width: 1023px) {
+  .gem-toy {
+    left: auto;
+    right: 1.5rem;
+    top: 1rem;
+    width: 4rem;
+    height: 4rem;
+  }
+  .gem-hint {
+    display: none;
+  }
+}

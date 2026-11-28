@@ -5,6 +5,7 @@ import ExperienceCard from "../components/ExperienceCard.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import TechBadge from "../components/TechBadge.astro";
 import ProfilePhoto from "../components/ProfilePhoto.astro";
+import Logo from "../components/Logo.astro";
 import SocialLinks from "../components/SocialLinks.astro";
 import OpenSourceCard from "../components/OpenSourceCard.astro";
 import Reveal from "../components/Reveal.astro";
@@ -44,12 +45,22 @@ const formatDate = (date: Date) =>
 
 <BaseLayout title={site.name} description={site.tagline} type="profile" pageType="ProfilePage">
   <!-- Hero -->
-  <section class="border-b border-border">
+  <section class="hero-stage relative overflow-hidden border-b border-border" data-hero-stage>
     <div class="page-container relative py-10 sm:py-14 lg:py-14">
       <div class="grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
         <div class="min-w-0">
-          <h1 class="hero-item text-[clamp(3.25rem,9vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.04em]">
-            Santosh<br />Prasad Sah
+          <h1 class="hero-item text-[clamp(3.25rem,9vw,6.25rem)] font-semibold tracking-[-0.04em]" style="line-height: 1.12">
+            <button
+              type="button"
+              class="name-flip"
+              data-name-flip
+              aria-pressed="false"
+              aria-label="Santosh Prasad Sah. Press to switch the name between Latin and Devanagari script."
+            >
+              <span class="nf-word" data-latin="Santosh" data-deva="संतोष" aria-hidden="true">Santosh</span><br />
+              <span class="nf-word" data-latin="Prasad" data-deva="प्रसाद" aria-hidden="true">Prasad</span>{" "}
+              <span class="nf-word" data-latin="Sah" data-deva="साह" aria-hidden="true">Sah</span>
+            </button>
           </h1>
           <p class="hero-item mt-6 text-xl font-medium text-ruby sm:text-2xl">{site.title}</p>
           <p class="hero-item mt-4 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">{site.tagline}</p>
@@ -59,9 +70,7 @@ const formatDate = (date: Date) =>
           </div>
 
           <div class="hero-item mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ruby">
-              Download CV
-            </a>
+            <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ruby">Download CV</a>
             <a href="/projects" class="btn btn-line-ink">View projects</a>
             <a
               href={site.social.github}
@@ -86,6 +95,11 @@ const formatDate = (date: Date) =>
         </figure>
       </div>
     </div>
+
+    <div class="gem-toy" data-gem-toy aria-hidden="true">
+      <Logo size={96} class="h-full w-full" />
+    </div>
+    <p class="gem-hint" data-gem-hint aria-hidden="true">Drag the gem</p>
   </section>
 
   <!-- About -->
@@ -305,4 +319,8 @@ const formatDate = (date: Date) =>
       </div>
     </div>
   </section>
+
+  <script>
+    import "../scripts/hero-play.ts";
+  </script>
 </BaseLayout>
