@@ -2,7 +2,7 @@
 interface Props {
   src: string;
   alt: string;
-  size?: "sm" | "md" | "lg" | "hero";
+  size?: "sm" | "md" | "lg" | "hero" | "about";
   class?: string;
 }
 
@@ -12,6 +12,7 @@ const sizes = {
   sm: "w-24",
   md: "w-32 sm:w-40",
   lg: "w-full max-w-64",
+  about: "w-44 lg:w-full",
   hero: "w-full max-w-sm sm:w-96 lg:w-[22rem] lg:max-w-none",
 };
 ---
@@ -21,7 +22,7 @@ const sizes = {
   alt={alt}
   width={400}
   height={500}
-  class:list={[size === "hero" ? "rounded-[1.75rem]" : "rounded-sm", "aspect-[4/5] bg-surface-raised object-cover", sizes[size], className]}
+  class:list={[size === "hero" ? "rounded-[1.75rem]" : size === "about" ? "rounded-xl" : "rounded-sm", "aspect-[4/5] bg-surface-raised object-cover", sizes[size], className]}
   loading={size === "hero" ? "eager" : "lazy"}
   decoding="async"
   fetchpriority={size === "hero" ? "high" : "auto"}

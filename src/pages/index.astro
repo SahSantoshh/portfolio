@@ -22,6 +22,11 @@ import {
 } from "../data/site";
 
 const heroStack = ["Ruby", "Ruby on Rails", "PostgreSQL", "Flutter"];
+const aboutLead = "A decade in the Ruby ecosystem — shipping production Rails apps.";
+const aboutFacts = [
+  { label: "Based in", value: site.location },
+  { label: "Currently", value: `${experience[0].role} at ${experience[0].company}` },
+];
 const recentExperience = experience.slice(0, 3);
 const featuredOpenSource = openSource.slice(0, 3);
 const featuredContributions = contributions.slice(0, 3);
@@ -83,21 +88,33 @@ const formatDate = (date: Date) =>
   </section>
 
   <!-- About -->
-  <Reveal class="page-container page-section">
-    <SectionHeading title="About" subtitle="A decade in the Ruby ecosystem — shipping production Rails apps." />
-    <div class="grid items-start gap-10 lg:grid-cols-[1fr_17rem] lg:gap-16">
-      <div>
-        <p class="max-w-2xl text-pretty text-xl leading-relaxed text-ink sm:text-2xl sm:leading-relaxed">{site.summary}</p>
-        <div class="mt-8">
-          <SocialLinks />
+  <section class="page-container page-section">
+    <SectionHeading title="About" subtitle={aboutLead} />
+
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_11rem] lg:gap-12">
+      <p class="text-pretty text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">{site.summary}</p>
+
+      <dl class="rows h-fit">
+        {
+          aboutFacts.map(({ label, value }) => (
+            <div class="grid gap-1 py-4 sm:grid-cols-[6rem_1fr] sm:gap-4">
+              <dt class="text-sm text-muted">{label}</dt>
+              <dd class="text-base text-ink">{value}</dd>
+            </div>
+          ))
+        }
+        <div class="grid gap-1 py-1 sm:grid-cols-[6rem_1fr] sm:gap-4">
+          <dt class="text-sm text-muted sm:pt-3">Elsewhere</dt>
+          <dd><SocialLinks /></dd>
         </div>
-      </div>
-      <figure>
-        <ProfilePhoto src={site.photos.travel} alt={`${site.name} — International Olympiad in Linguistics`} size="lg" />
+      </dl>
+
+      <figure class="sm:col-span-2 lg:col-span-1">
+        <ProfilePhoto src={site.photos.travel} alt={`${site.name} — International Olympiad in Linguistics`} size="about" />
         <figcaption class="mt-2 text-sm text-muted">IOL 2025 · Taiwan</figcaption>
       </figure>
     </div>
-  </Reveal>
+  </section>
 
   <!-- Focus -->
   <section class="bg-surface-raised">
