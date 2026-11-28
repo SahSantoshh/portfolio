@@ -2,37 +2,29 @@
 interface Props {
   role: string;
   company: string;
+  client?: string;
   period: string;
   highlights: string[];
-  featured?: boolean;
 }
 
-const { role, company, period, highlights, featured = false } = Astro.props;
+const { role, company, client, period, highlights } = Astro.props;
 ---
 
-<article
-  class:list={[
-    "hover-lift rounded-2xl border p-5 transition sm:p-6",
-    featured
-      ? "border-ruby/30 bg-surface-card ring-1 ring-ruby/10"
-      : "border-border bg-surface-card/60 hover:border-border/80 hover:bg-surface-card",
-  ]}
->
-  <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
-    <div>
-      <h3 class="text-lg font-semibold text-white">{role}</h3>
-      <p class="text-accent">{company}</p>
-    </div>
-    <time class="mt-1 shrink-0 text-sm text-muted sm:mt-0">{period}</time>
+<article class="grid gap-x-10 sm:grid-cols-[11rem_1fr]">
+  <time class="pt-7 text-sm text-muted sm:sticky sm:top-24 sm:self-start sm:pt-8">{period}</time>
+  <div class="relative pb-8 pt-2 sm:border-l sm:border-border sm:pb-12 sm:pl-10 sm:pt-6">
+    <span class="absolute -left-[5px] top-[2.15rem] hidden h-2.5 w-2.5 rounded-full bg-ruby sm:block" aria-hidden="true"></span>
+    <h3 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">{role}</h3>
+    <p class="mt-1 font-medium text-ruby">{company}{client ? ` (client: ${client})` : ""}</p>
+    <ul class="mt-5 space-y-2.5">
+      {
+        highlights.map((item) => (
+          <li class="flex max-w-3xl gap-3 text-base leading-relaxed text-muted">
+            <span class="mt-[0.7em] h-px w-3 shrink-0 bg-ink" aria-hidden="true"></span>
+            <span>{item}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
-  <ul class="mt-4 space-y-2">
-    {
-      highlights.map((item) => (
-        <li class="flex gap-2.5 text-sm leading-relaxed text-muted">
-          <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-ruby/70" aria-hidden="true"></span>
-          <span>{item}</span>
-        </li>
-      ))
-    }
-  </ul>
 </article>

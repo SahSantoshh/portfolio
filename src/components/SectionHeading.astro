@@ -2,13 +2,38 @@
 interface Props {
   title: string;
   subtitle?: string;
+  href?: string;
+  linkLabel?: string;
+  as?: "h1" | "h2";
 }
 
-const { title, subtitle } = Astro.props;
+const { title, subtitle, href, linkLabel, as: Tag = "h2" } = Astro.props;
+const isPage = Tag === "h1";
 ---
 
-<div class="mb-8 sm:mb-10">
-  <h2 class="text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h2>
-  {subtitle && <p class="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:text-base">{subtitle}</p>}
-  <div class="mt-4 h-px w-12 bg-gradient-to-r from-ruby to-transparent" aria-hidden="true"></div>
-</div>
+{
+  isPage ? (
+    <div class="mb-12 sm:mb-16">
+      <h1 class="hero-item text-balance text-[clamp(3rem,9vw,6.25rem)] font-semibold leading-[0.95] tracking-[-0.04em] text-ink">
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="hero-item mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">{subtitle}</p>
+      )}
+    </div>
+  ) : (
+    <div class="mb-8 border-t border-border pt-6 sm:mb-12">
+      <div class="grid gap-4 sm:grid-cols-[1fr_minmax(0,26rem)] sm:items-baseline sm:gap-10">
+        <h2 class="text-balance text-3xl font-semibold leading-tight tracking-[-0.03em] text-ink sm:text-5xl">{title}</h2>
+        <div class="flex flex-col items-start gap-3">
+          {subtitle && <p class="text-pretty text-sm leading-relaxed text-muted sm:text-base">{subtitle}</p>}
+          {href && linkLabel && (
+            <a href={href} class="link-u text-sm">
+              {linkLabel}
+            </a>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}

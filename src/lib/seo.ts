@@ -70,6 +70,7 @@ export function personSchema(profileImage: string) {
     "@type": "Person",
     "@id": `${SITE_URL}/#person`,
     name: site.name,
+    alternateName: site.handle,
     givenName: "Santosh",
     familyName: "Sah",
     jobTitle: site.title,

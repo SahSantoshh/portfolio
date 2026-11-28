@@ -1,5 +1,6 @@
 export const site = {
   name: "Santosh Prasad Sah",
+  handle: "SahSantoshh",
   title: "Senior Ruby on Rails Engineer",
   tagline:
     "A decade crafting production Rails applications — from APIs and background jobs to Hotwire frontends and Kamal deployments.",
@@ -7,7 +8,7 @@ export const site = {
   email: "sahsantoshh@gmail.com",
   phone: "+977 9808468833",
   summary:
-    "Senior Software Engineer with a decade of Ruby and Rails experience designing, building, and scaling web applications. I specialize in Rails backends, PostgreSQL performance, system optimization, and shipping reliable software with RSpec, Docker, and Kamal — while leading teams and collaborating closely with stakeholders.",
+    "Senior Software Engineer and team lead with 10+ years of experience building, improving, and maintaining web and mobile applications. Leads a team of 10 and brings strong experience in Ruby on Rails, API development, relational databases, production troubleshooting, performance optimization, and containerized deployment. Experienced in delivering complex communication-platform features, modernizing legacy Ruby applications, collaborating with stakeholders, and supporting engineering quality through code reviews, documentation, and team coordination. Focused on maintainability, reliability, and delivery quality.",
   resumeUrl: "/Santosh-Prasad-Sah-CV.pdf",
   photos: {
     profile: "/images/santosh-profile.jpg",
@@ -21,8 +22,17 @@ export const site = {
   },
 };
 
+// A short version of the summary above for the About section; the full text stays in the CV.
+export const aboutDetails = {
+  role: "Senior Software Engineer and team lead",
+  leads: "Leads a team of 10.",
+  experience: "10+ years building, improving, and maintaining web and mobile applications",
+  strongIn: ["Ruby on Rails", "API development", "Relational databases", "Performance optimization"],
+  delivered: ["Complex communication-platform features", "Modernizing legacy Ruby applications"],
+  focus: ["Maintainability", "Reliability", "Delivery quality"],
+};
+
 export const nav = [
-  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/open-source", label: "Open Source" },
   { href: "/blog", label: "Blog" },
@@ -79,6 +89,8 @@ export const openSource = [
     url: "https://github.com/SahSantoshh/yaniv",
     icon: "/projects/yaniv/app_icon.png",
     privacyUrl: "/legal/yaniv/privacy/",
+    playStoreUrl: "https://play.google.com/store/apps/details?id=com.sahsantoshh.yaniv",
+    iosNote: "iOS: coming soon",
     language: "Dart",
     stars: 0,
     topics: ["flutter", "dart", "game"],
@@ -160,11 +172,14 @@ export const experience = [
   {
     role: "Senior Software Engineer",
     company: "InAllMedia",
+    client: "Ooma",
     period: "Nov 2021 — Present",
     highlights: [
-      "Enhanced application performance by 20% through caching, tech stack upgrades, and optimizations.",
-      "Improved team collaboration by streamlining internal processes and documenting guidelines.",
-      "Delivered enterprise-level solutions by identifying and resolving technical bottlenecks.",
+      "Lead a team of 10, coordinating engineering work and collaborating with teammates and stakeholders to deliver product improvements.",
+      "Develop and enhance communications-platform features, including Shared Voicemail, Ring Groups, Call Queue, Messaging, and related capabilities.",
+      "Modernize a legacy Ruby application by upgrading Ruby from 2.5.7 to 3.4.8, working through compatibility and dependency updates.",
+      "Improved application performance by 20% through caching, technology upgrades, and targeted optimizations.",
+      "Investigate technical bottlenecks and contribute to code quality, internal documentation, maintainability, and delivery improvements.",
     ],
   },
   {
@@ -172,9 +187,10 @@ export const experience = [
     company: "Leapfrog Technology",
     period: "Jan 2021 — Nov 2021",
     highlights: [
-      "Designed, built, and maintained high-performance, reusable software for enterprise applications.",
-      "Contributed to system improvements, defining software design patterns and best practices.",
-      "Collaborated with customers to prioritize feature enhancements and resolve technical challenges.",
+      "Designed, built, and maintained reusable software for enterprise applications.",
+      "Contributed to system improvements, software design patterns, and engineering best practices.",
+      "Worked with customers and teammates to prioritize enhancements and resolve technical challenges.",
+      "Participated in code reviews, system analysis, and process optimization.",
     ],
   },
   {
@@ -182,18 +198,18 @@ export const experience = [
     company: "Gurzu Inc / Jyaasa Technologies",
     period: "Feb 2019 — Jan 2021",
     highlights: [
-      "Led technical approaches for multiple enterprise applications with on-time delivery.",
-      "Designed and maintained scalable software systems while implementing process improvements.",
-      "Mentored junior developers and conducted knowledge-sharing sessions.",
+      "Contributed to technical approaches and delivery for multiple enterprise applications.",
+      "Designed and maintained scalable software systems and supported process improvements.",
+      "Shared technical knowledge with teammates and mentored junior developers on code quality and good practices.",
     ],
   },
   {
     role: "Android Developer",
-    company: "Kathmandu University — ILP Research Lab",
+    company: "Kathmandu University — Information and Language Processing Research Lab",
     period: "Mar 2018 — Dec 2019",
     highlights: [
-      "Designed and implemented solutions for research-based Android applications.",
-      "Collaborated with customers to prioritize features and deployed updates to the Play Store.",
+      "Designed and implemented features for research-based Android applications.",
+      "Worked directly with customers to prioritize features and publish application updates to the Google Play Store.",
     ],
   },
   {
@@ -201,7 +217,7 @@ export const experience = [
     company: "Independent",
     period: "Jul 2017 — Mar 2021",
     highlights: [
-      "Designed and developed reliable software solutions with high client satisfaction.",
+      "Designed and delivered software solutions in collaboration with clients, prioritizing requested features and delivery timelines.",
       "Built multiple mobile applications using Flutter.",
     ],
   },
@@ -210,8 +226,8 @@ export const experience = [
     company: "Bajra Technologies",
     period: "May 2016 — Jul 2017",
     highlights: [
-      "Delivered software solutions using established design patterns and industry standards.",
-      "Led identification and resolution of technical issues for smooth project execution.",
+      "Developed software using established design patterns and engineering standards.",
+      "Identified and resolved technical issues to support smooth project execution.",
     ],
   },
 ];
@@ -231,20 +247,24 @@ export const focusAreas = [
     title: "Rails backends",
     description: "Models, services, APIs, and background jobs — built for clarity, testability, and scale.",
     icon: "Ruby on Rails",
+    tags: ["REST APIs", "GraphQL", "RSpec", "Microservices"],
   },
   {
     title: "Hotwire & frontends",
     description: "Turbo and Stimulus for snappy Rails UIs, plus React and Flutter when the product calls for it.",
     icon: "Hotwire",
+    tags: ["Hotwire", "React", "TypeScript", "Flutter"],
   },
   {
     title: "PostgreSQL & performance",
     description: "Query tuning, caching, indexing, and profiling — turning slow apps into fast ones.",
     icon: "PostgreSQL",
+    tags: ["PostgreSQL", "MySQL", "Performance tuning"],
   },
   {
     title: "Deploy with Kamal",
     description: "Dockerized Rails apps, zero-downtime deploys, and multi-server production setups.",
     icon: "Kamal",
+    tags: ["Docker", "Docker Compose", "Kamal", "Multi-server deployments"],
   },
 ];

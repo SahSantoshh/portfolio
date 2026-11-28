@@ -2,54 +2,28 @@
 interface Props {
   src: string;
   alt: string;
-  size?: "sm" | "md" | "lg" | "hero";
+  size?: "sm" | "md" | "lg" | "hero" | "about";
   class?: string;
 }
 
 const { src, alt, size = "md", class: className } = Astro.props;
 
 const sizes = {
-  sm: "h-24 w-24",
-  md: "h-32 w-32 sm:h-40 sm:w-40",
-  lg: "h-48 w-48 sm:h-56 sm:w-56",
-  hero: "h-48 w-48 sm:h-64 sm:w-64 lg:h-72 lg:w-72 xl:h-80 xl:w-80",
+  sm: "w-24",
+  md: "w-32 sm:w-40",
+  lg: "w-full max-w-64",
+  about: "w-56 lg:w-full",
+  hero: "w-full max-w-sm sm:w-96 lg:w-[22rem] lg:max-w-none",
 };
 ---
 
-<div class:list={["profile-photo-wrap", className]}>
-  <div class:list={["profile-photo-ring", sizes[size]]}>
-    <img
-      src={src}
-      alt={alt}
-      width={400}
-      height={400}
-      class="h-full w-full object-cover"
-      loading={size === "hero" ? "eager" : "lazy"}
-      decoding="async"
-    />
-  </div>
-</div>
-
-<style>
-  .profile-photo-ring {
-    position: relative;
-    border-radius: 1.25rem;
-    padding: 3px;
-    background: linear-gradient(135deg, #cc342d, #d30001 45%, #8b1e1e);
-    box-shadow:
-      0 0 0 1px rgba(204, 52, 45, 0.2),
-      0 20px 40px rgba(204, 52, 45, 0.15);
-    overflow: hidden;
-  }
-
-  .profile-photo-ring img {
-    border-radius: calc(1.25rem - 3px);
-  }
-
-  .profile-photo-wrap:hover .profile-photo-ring {
-    box-shadow:
-      0 0 0 1px rgba(204, 52, 45, 0.35),
-      0 24px 48px rgba(204, 52, 45, 0.22);
-    transition: box-shadow 0.3s ease;
-  }
-</style>
+<img
+  src={src}
+  alt={alt}
+  width={400}
+  height={500}
+  class:list={[size === "hero" ? "rounded-[1.75rem]" : size === "about" ? "rounded-xl" : "rounded-sm", "aspect-[4/5] bg-surface-raised object-cover", sizes[size], className]}
+  loading={size === "hero" ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={size === "hero" ? "high" : "auto"}
+/>
