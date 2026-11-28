@@ -2,13 +2,28 @@
 interface Props {
   title: string;
   subtitle?: string;
+  href?: string;
+  linkLabel?: string;
+  as?: "h1" | "h2";
 }
 
-const { title, subtitle } = Astro.props;
+const { title, subtitle, href, linkLabel, as: Tag = "h2" } = Astro.props;
 ---
 
-<div class="mb-8 sm:mb-10">
-  <h2 class="text-balance text-2xl font-semibold tracking-tight text-white sm:text-3xl">{title}</h2>
-  {subtitle && <p class="mt-2 max-w-2xl text-pretty text-sm leading-relaxed text-muted sm:text-base">{subtitle}</p>}
-  <div class="mt-4 h-px w-12 bg-gradient-to-r from-ruby to-transparent" aria-hidden="true"></div>
+<div class="mb-8 border-t border-border pt-6 sm:mb-12">
+  <div class="grid gap-4 sm:grid-cols-[1fr_minmax(0,26rem)] sm:items-baseline sm:gap-10">
+    <Tag class="text-balance font-display text-2xl font-semibold leading-tight tracking-[-0.02em] text-ink sm:text-4xl">
+      {title}
+    </Tag>
+    <div class="flex flex-col items-start gap-3">
+      {subtitle && <p class="text-pretty text-sm leading-relaxed text-muted sm:text-base">{subtitle}</p>}
+      {
+        href && linkLabel && (
+          <a href={href} class="link-u link-arrow text-sm">
+            {linkLabel} <span aria-hidden="true">→</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
 </div>

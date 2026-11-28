@@ -47,59 +47,55 @@ const links = [
   <section class="page-container page-section">
     <Reveal>
       <SectionHeading
+        as="h1"
         title="Contact"
         subtitle="Open to senior engineering roles, consulting, and interesting product work."
       />
     </Reveal>
 
-    <Reveal delay={60}>
-        <div class="hover-lift mb-8 rounded-2xl border border-ruby/25 bg-surface-card p-5 sm:mb-10 sm:p-8">
-        <h2 class="text-lg font-semibold text-white">Recruiters & hiring managers</h2>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
+    <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <Reveal>
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink sm:text-3xl">Recruiters & hiring managers</h2>
+        <p class="mt-2 max-w-md text-base leading-relaxed text-muted">
           Send a message below — no mail client required. I typically respond within one business day.
         </p>
-        <div class="mt-6">
+        <div class="mt-8">
           <ContactForm />
         </div>
-      </div>
-    </Reveal>
+      </Reveal>
 
-    <div class="grid gap-4 sm:grid-cols-2">
-      {
-        links.map(({ label, value, href, description }, i) => (
-          <Reveal delay={i * 70}>
-            <a
-              href={href}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-              class="hover-lift group block min-h-[5.5rem] rounded-2xl border border-border bg-surface-card p-6 hover:border-ruby/30 hover:bg-surface-raised"
-            >
-              <p class="text-xs font-semibold uppercase tracking-wider text-muted">{label}</p>
-              <p class="mt-2 font-medium text-white transition group-hover:text-accent">{value}</p>
-              <p class="mt-2 text-sm text-muted">{description}</p>
-            </a>
-          </Reveal>
-        ))
-      }
+      <Reveal delay={80}>
+        <ul class="rows">
+          {
+            links.map(({ label, value, href, description }) => (
+              <li>
+                <a
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  class="group block py-5"
+                >
+                  <p class="text-sm text-muted">{label}</p>
+                  <p class="mt-1 break-all font-display text-xl font-semibold tracking-[-0.01em] text-ink underline-offset-4 group-hover:text-ruby group-hover:underline">
+                    {value}
+                  </p>
+                  <p class="mt-1 text-sm text-muted">{description}</p>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-10 bg-surface-raised p-6">
+          <h3 class="font-display text-xl font-semibold tracking-[-0.01em] text-ink">Prefer a resume?</h3>
+          <p class="mt-2 text-sm text-muted">Download my full CV with detailed experience and skills.</p>
+          <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" class="btn btn-ink mt-5">
+            Download CV (PDF)
+          </a>
+        </div>
+
+        <p class="mt-6 text-sm text-muted">{site.location}</p>
+      </Reveal>
     </div>
-
-    <Reveal delay={200} class="mt-12">
-      <div class="hover-lift rounded-2xl border border-border bg-surface-raised/60 p-8 text-center">
-        <h3 class="text-lg font-semibold text-white">Prefer a resume?</h3>
-        <p class="mt-2 text-sm text-muted">Download my full CV with detailed experience and skills.</p>
-        <a
-          href={site.resumeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-primary mt-6 inline-flex min-h-11 items-center rounded-xl bg-ruby px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-hover"
-        >
-          Download CV (PDF)
-        </a>
-      </div>
-    </Reveal>
-
-    <Reveal delay={280}>
-      <p class="mt-8 text-center text-sm text-muted">{site.location}</p>
-    </Reveal>
   </section>
 </BaseLayout>

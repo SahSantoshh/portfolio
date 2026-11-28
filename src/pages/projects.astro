@@ -14,12 +14,13 @@ import { projects } from "../data/site";
   <section class="page-container page-section">
     <Reveal>
       <SectionHeading
+        as="h1"
         title="Projects"
         subtitle="Side projects where I ship full products — Rails backends, APIs, mobile clients, and deployment."
       />
     </Reveal>
 
-    <div class="space-y-6">
+    <div class="space-y-12">
       {
         projects.map((project, i) => (
           <Reveal delay={i * 100}>
@@ -33,15 +34,14 @@ import { projects } from "../data/site";
               playStoreUrl={project.playStoreUrl}
               playStoreIcon={project.playStoreIcon}
               stack={project.stack}
-              featured={project.featured}
             />
             {project.highlights && (
-              <ul class="mt-4 grid gap-2 sm:grid-cols-2">
-                {project.highlights.map((item, j) => (
-                  <Reveal delay={j * 60} as="li" class="flex gap-2.5 rounded-xl border border-border/60 bg-surface-raised/40 px-4 py-3 text-sm text-muted">
-                    <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-ruby/70" aria-hidden="true"></span>
+              <ul class="rows mt-8 sm:grid sm:grid-cols-2 sm:gap-x-12">
+                {project.highlights.map((item) => (
+                  <li class="flex gap-3 py-4 text-base leading-relaxed text-muted">
+                    <span class="mt-[0.7em] h-px w-3 shrink-0 bg-ink" aria-hidden="true" />
                     {item}
-                  </Reveal>
+                  </li>
                 ))}
               </ul>
             )}

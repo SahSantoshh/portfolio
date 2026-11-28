@@ -1,47 +1,49 @@
 ---
-import { site } from "../data/site";
-import TechBadge from "./TechBadge.astro";
+import { nav, site } from "../data/site";
 
 const year = new Date().getFullYear();
+const socials = [
+  { label: "GitHub", href: site.social.github },
+  { label: "LinkedIn", href: site.social.linkedin },
+  { label: "Medium", href: site.social.medium },
+];
 ---
 
-<footer class="border-t border-border/60 bg-surface-raised/50">
-  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-    <div class="mb-6 flex flex-wrap justify-center gap-2">
-      <TechBadge name="Ruby" size="sm" />
-      <TechBadge name="Ruby on Rails" size="sm" />
-      <TechBadge name="PostgreSQL" size="sm" />
-    </div>
-    <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
-      <p class="text-center text-sm text-muted sm:text-left">
-        © {year} {site.name}. Rails developer, shipped with care.
+<footer class="border-t border-border">
+  <div class="page-container py-12 sm:py-16">
+    <a
+      href={`mailto:${site.email}`}
+      class="block break-all font-display text-2xl font-semibold tracking-[-0.02em] underline decoration-ruby decoration-2 underline-offset-8 transition hover:text-ruby sm:text-4xl"
+    >
+      {site.email}
+    </a>
+
+    <div class="mt-12 grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
+      <p class="leading-relaxed text-muted">
+        {site.name}<br />
+        {site.title}<br />
+        {site.location}
       </p>
-      <div class="flex flex-wrap items-center justify-center gap-4 text-sm sm:justify-end">
-        <a
-          href={site.social.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted transition hover:text-ruby"
-        >
-          GitHub
-        </a>
-        <a
-          href={site.social.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted transition hover:text-ruby"
-        >
-          LinkedIn
-        </a>
-        <a
-          href={site.social.medium}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-muted transition hover:text-ruby"
-        >
-          Medium
-        </a>
-      </div>
+
+      <ul class="space-y-2">
+        {nav.map(({ href, label }) => (
+          <li><a href={href} class="text-muted underline-offset-4 hover:text-ink hover:underline">{label}</a></li>
+        ))}
+      </ul>
+
+      <ul class="space-y-2">
+        {socials.map(({ label, href }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener noreferrer me" class="text-muted underline-offset-4 hover:text-ink hover:underline">
+              {label} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
+
+    <p class="mt-12 border-t border-border pt-6 text-sm text-muted">
+      © {year} {site.name}. Rails developer, shipped with care.
+    </p>
   </div>
 </footer>

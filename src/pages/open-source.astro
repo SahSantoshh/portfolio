@@ -14,18 +14,19 @@ import { openSource, contributions, site } from "../data/site";
   <section class="page-container page-section">
     <Reveal>
       <SectionHeading
+        as="h1"
         title="Open source"
         subtitle="A published Rails gem, GitHub projects, and contributions to upstream open source — beyond employer work and Kharcha Diary."
       />
     </Reveal>
 
     <Reveal delay={40}>
-      <h2 class="mb-6 text-sm font-semibold uppercase tracking-wider text-muted">My projects</h2>
+      <h2 class="mb-4 font-display text-2xl font-semibold tracking-[-0.01em] text-ink">My projects</h2>
     </Reveal>
-    <div class="grid gap-6 sm:grid-cols-2">
+    <div class="rows">
       {
-        openSource.map((repo, i) => (
-          <Reveal delay={i * 70}>
+        openSource.map((repo) => (
+          <Reveal>
             <OpenSourceCard {...repo} kind="project" />
           </Reveal>
         ))
@@ -33,22 +34,22 @@ import { openSource, contributions, site } from "../data/site";
     </div>
 
     <Reveal delay={80} class="mt-16">
-      <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <h2 class="text-sm font-semibold uppercase tracking-wider text-muted">Contributions</h2>
+      <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <h2 class="font-display text-2xl font-semibold tracking-[-0.01em] text-ink">Contributions</h2>
         <a
           href={site.social.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="link-arrow text-sm font-medium text-ruby transition hover:text-accent-hover"
+          class="link-u link-arrow text-sm"
         >
           All repos on GitHub <span aria-hidden="true">→</span>
         </a>
       </div>
     </Reveal>
-    <div class="grid gap-6 sm:grid-cols-2">
+    <div class="rows">
       {
-        contributions.map((repo, i) => (
-          <Reveal delay={120 + i * 70}>
+        contributions.map((repo) => (
+          <Reveal>
             <OpenSourceCard {...repo} kind="contribution" />
           </Reveal>
         ))
