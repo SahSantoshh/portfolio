@@ -1,17 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Logo from "../components/Logo.astro";
 ---
 
 <BaseLayout title="Page not found" description="The page you're looking for doesn't exist." noindex>
-  <section class="page-container flex min-h-[60vh] flex-col justify-center py-16 sm:py-24">
-    <p class="font-display text-[clamp(6rem,24vw,16rem)] font-bold leading-none tracking-[-0.04em] text-ruby">404</p>
-    <h1 class="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Page not found</h1>
-    <p class="mt-4 max-w-md text-pretty text-lg text-muted">
-      This route doesn't exist. Maybe it was moved, or the URL has a typo.
-    </p>
-    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-      <a href="/" class="btn btn-ink">Back to home</a>
-      <a href="/contact" class="btn btn-line-ink">Contact me</a>
+  <section class="hero-stage relative overflow-hidden" data-hero-stage>
+    <div class="page-container flex min-h-[60vh] flex-col justify-center py-16 sm:py-24">
+      <p class="font-display text-[clamp(6rem,24vw,16rem)] font-bold leading-none tracking-[-0.04em] text-ruby">404</p>
+      <h1 class="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-5xl">Page not found</h1>
+      <p class="mt-4 max-w-md text-pretty text-lg text-muted">
+        This route doesn't exist. Maybe it was moved, or the URL has a typo.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="btn btn-ink">Back to home</a>
+        <a href="/contact" class="btn btn-line-ink">Contact me</a>
+      </div>
     </div>
+    <div class="gem-toy" data-gem-toy aria-hidden="true">
+      <Logo size={96} class="h-full w-full" />
+    </div>
+    <p class="gem-hint" data-gem-hint aria-hidden="true">Drag the gem</p>
   </section>
+
+  <script>
+    import "../scripts/hero-play.ts";
+  </script>
 </BaseLayout>

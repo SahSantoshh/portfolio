@@ -14,9 +14,10 @@ const socials = [
     <a
       href={`mailto:${site.email}`}
       aria-label={`Email ${site.email}`}
+      data-flip-hover
       class="block break-all font-display text-2xl font-semibold tracking-[-0.02em] underline decoration-ruby decoration-2 underline-offset-8 transition hover:text-ruby sm:text-4xl"
     >
-      {site.handle}
+      <span class="nf-word" data-latin={site.handle} data-deva="साह संतोष" aria-hidden="true">{site.handle}</span>
     </a>
 
     <div class="mt-12 grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">

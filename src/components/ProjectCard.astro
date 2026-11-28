@@ -17,7 +17,8 @@ const { name, tagline, description, url, icon, appStoreUrl, playStoreUrl, playSt
   Astro.props;
 ---
 
-<article class="rounded-[1.75rem] border border-border bg-surface-card p-6 sm:p-10">
+<article class="spotlight rounded-[1.75rem] border border-border bg-surface-card p-6 sm:p-10" data-spotlight>
+  <div class="spotlight-body">
   <div class="grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
     <div>
       <div class="flex items-start gap-4">
@@ -75,5 +76,6 @@ const { name, tagline, description, url, icon, appStoreUrl, playStoreUrl, playSt
         }
       </div>
     </div>
+  </div>
   </div>
 </article>

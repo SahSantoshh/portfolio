@@ -319,7 +319,7 @@ h3 {
   backface-visibility: hidden;
 }
 
-.nf-word.is-deva {
+.is-deva {
   font-family: "Noto Sans Devanagari", var(--font-display);
   font-weight: 700;
   letter-spacing: 0;
@@ -374,5 +374,65 @@ h3 {
   }
   .gem-hint {
     display: none;
+  }
+}
+
+/* ── Small touches ── */
+
+.chip {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo-spin {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.rows h3 {
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.2s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chip:hover {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+
+  a:hover > .logo-spin {
+    transform: rotateY(360deg);
+  }
+
+  .rows > *:hover h3 {
+    transform: translateX(6px);
+    color: var(--color-ruby);
+  }
+}
+
+.spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    22rem circle at var(--sx, 50%) var(--sy, 50%),
+    color-mix(in srgb, var(--color-ruby) 11%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.spotlight-body {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .spotlight:hover::before {
+    opacity: 1;
   }
 }
