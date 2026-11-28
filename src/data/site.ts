@@ -22,6 +22,16 @@ export const site = {
   },
 };
 
+// A short version of the summary above for the About section; the full text stays in the CV.
+export const aboutDetails = {
+  role: "Senior Software Engineer and team lead",
+  leads: "Leads a team of 10.",
+  experience: "10+ years building, improving, and maintaining web and mobile applications",
+  strongIn: ["Ruby on Rails", "API development", "Relational databases", "Performance optimization"],
+  delivered: ["Complex communication-platform features", "Modernizing legacy Ruby applications"],
+  focus: ["Maintainability", "Reliability", "Delivery quality"],
+};
+
 export const nav = [
   { href: "/projects", label: "Projects" },
   { href: "/open-source", label: "Open Source" },

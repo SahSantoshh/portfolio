@@ -6,7 +6,6 @@ import ProjectCard from "../components/ProjectCard.astro";
 import TechBadge from "../components/TechBadge.astro";
 import ProfilePhoto from "../components/ProfilePhoto.astro";
 import Logo from "../components/Logo.astro";
-import SocialLinks from "../components/SocialLinks.astro";
 import OpenSourceCard from "../components/OpenSourceCard.astro";
 import Reveal from "../components/Reveal.astro";
 import { getCollection } from "astro:content";
@@ -20,15 +19,11 @@ import {
   projects,
   openSource,
   contributions,
+  aboutDetails,
 } from "../data/site";
 
 const heroStack = ["Ruby", "Ruby on Rails", "PostgreSQL", "Flutter"];
 const aboutLead = "A decade in the Ruby ecosystem — shipping production Rails apps.";
-const aboutFacts = [
-  { label: "Also known as", value: site.handle },
-  { label: "Based in", value: site.location },
-  { label: "Currently", value: `${experience[0].role} at ${experience[0].company}` },
-];
 const recentExperience = experience.slice(0, 3);
 const featuredOpenSource = openSource.slice(0, 3);
 const featuredContributions = contributions.slice(0, 3);
@@ -106,27 +101,53 @@ const formatDate = (date: Date) =>
   <section class="page-container page-section">
     <SectionHeading title="About" subtitle={aboutLead} />
 
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_11rem] lg:gap-12">
-      <p class="text-pretty text-lg leading-relaxed text-ink sm:text-xl sm:leading-relaxed">{site.summary}</p>
-
-      <dl class="rows h-fit">
-        {
-          aboutFacts.map(({ label, value }) => (
-            <div class="grid gap-1 py-4 sm:grid-cols-[6rem_1fr] sm:gap-4">
-              <dt class="text-sm text-muted">{label}</dt>
-              <dd class="text-base text-ink">{value}</dd>
-            </div>
-          ))
-        }
-        <div class="grid gap-1 py-1 sm:grid-cols-[6rem_1fr] sm:gap-4">
-          <dt class="text-sm text-muted sm:pt-3">Elsewhere</dt>
-          <dd><SocialLinks /></dd>
+    <div class="grid items-start gap-12 lg:grid-cols-[1fr_16rem] lg:gap-16">
+      <dl class="rows">
+        <div class="about-row">
+          <dt>Role</dt>
+          <dd>
+            {aboutDetails.role}
+            <span class="mt-0.5 block text-sm text-muted">
+              {experience[0].company}{experience[0].client ? ` (client: ${experience[0].client})` : ""}. {aboutDetails.leads}
+            </span>
+          </dd>
+        </div>
+        <div class="about-row">
+          <dt>Experience</dt>
+          <dd>{aboutDetails.experience}</dd>
+        </div>
+        <div class="about-row">
+          <dt>Strong in</dt>
+          <dd class="flex flex-wrap gap-2">
+            {aboutDetails.strongIn.map((item) => <span class="about-tag">{item}</span>)}
+          </dd>
+        </div>
+        <div class="about-row">
+          <dt>Delivered</dt>
+          <dd>
+            <ul class="space-y-2">
+              {
+                aboutDetails.delivered.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="mt-[0.8em] h-px w-3 shrink-0 bg-ruby" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </dd>
+        </div>
+        <div class="about-row">
+          <dt>Focus</dt>
+          <dd class="flex flex-wrap gap-2">
+            {aboutDetails.focus.map((item) => <span class="about-tag about-tag-ruby">{item}</span>)}
+          </dd>
         </div>
       </dl>
 
-      <figure class="sm:col-span-2 lg:col-span-1">
+      <figure>
         <ProfilePhoto src={site.photos.travel} alt={`${site.name} — International Olympiad in Linguistics`} size="about" />
-        <figcaption class="mt-2 text-sm text-muted">IOL 2025, Taiwan</figcaption>
+        <figcaption class="mt-3 text-sm text-muted">IOL 2025, Taiwan</figcaption>
       </figure>
     </div>
   </section>
